@@ -1,0 +1,765 @@
+=Revision History=
+
+ 
+
+{| class="prettytable"
+|-
+|
+<center>'''Revision'''</center>
+
+|
+<center>'''Date'''</center>
+
+|
+<center>'''Explanation'''</center>
+
+|-
+|
+<center>1.0</center>
+
+|
+<center>02.11.2015</center>
+
+|
+Initial design
+
+|-
+|
+<center>1.1</center>
+
+|
+<center>09.11.2015</center>
+
+|
+All sections are updated.
+
+|}
+
+
+
+
+
+
+=Introduction=
+
+The purpose of this software project is to develop the BUCOMP, '''B'''oğaziçi '''U'''niversity '''CO'''mmunity '''M'''anagement '''P'''latform, in Java, Linux/Windows and MySQL environment. BUCOMP is a web/mobile application which allows its users to manage communities and communications among community members by providing various functionalities.
+
+
+
+The design is based on BUCOMP Requireme<nowiki>nts Specification Document, final revision. The notation used in this document to describe the design of the application is mainly UML and conforms to organizational specifications given in [1]. The </nowiki>software architecture, overall high-level structure, components in terms of packages and classes and design details of all application functions and the user interface are given in later sections of this document.
+
+=System Design=
+
+Since BUCOMP will be a web/mobile application and it will serve clients all over the world, its system design was planned and created to meet the associated needs of such an application. This section will explain overall design decisions of BUCOMP.
+
+==Software Architecture==
+
+MVC is used in BUCOMP project as the software architectural pattern. The model is MySQL; View is an interface that is created with   HTML, CSS and JQuery classes. Controller is the Java based web service and the communication between controller and the view is done by Ajax methods. See the figure below for MVC pattern.
+
+
+
+
+
+<center>[[image:image27.png|mvc.png]]</center>
+
+
+
+==Software System Components==
+
+The BUCOMP solution will comprise of following system components.
+
+
+
+# Database management system
+# Backend application
+# Web application
+# Mobile application
+
+
+
+Backend application constitute the application’s backbone as it will provide access to database, and both mobile and web application will consume its RESTful web services. This part of the application is mainly responsible for data, thus a UML class diagram to show all the classes and data attribute is provided.
+
+
+
+The classes in this diagram can be divided in 2 groups. First group is entity group, which corresponds database tables and largely for data representation. It conforms the “data transfer object” paradigm.
+
+
+
+The second part is related to service classes, mainly provide web service methods which carry business logic, to manipulate data inside entity classes.
+
+
+
+Following is the UML class diagram for BuComp back-end application.
+
+[[image:image19.png|624x701px|class1.png]]
+
+
+
+[https://drive.google.com/file/d/0B5W-_hH437BiNDVxMzgzdDc5NTQ/view?usp=sharing Full View of the Class Diagram]
+
+
+
+==Environment==
+
+BUCOMP application development & runtime environment tools are listed in below:
+
+ 
+
+{| class="prettytable"
+|-
+|
+Name
+
+|
+Type
+
+|
+Version
+
+|-
+|
+OS
+
+|
+Windows or Linux
+
+|
+
+
+|-
+|
+Java
+
+|
+Programming Language
+
+|
+JDK 1.8
+
+|-
+|
+JQUERY
+
+|
+Javascript Library
+
+|
+1.11.x
+
+|-
+|
+Eclipse
+
+|
+IDE
+
+|
+Mars 4.5
+
+|-
+|
+Maven
+
+|
+Build & Dependency Management
+
+|
+3.3.3
+
+|-
+|
+IntelliJ
+
+|
+IDE
+
+|
+2015
+
+|-
+|
+MySQL Server
+
+|
+Database Server
+
+|
+5.7.9
+
+|-
+|
+MySQL Workbench
+
+|
+Database Design & Modeling
+
+|
+6.3.5
+
+|-
+|
+Postman
+
+|
+Build, test and documentation tool for APIs.
+
+|
+
+
+|}
+
+
+
+
+
+
+
+
+=Detailed Design=
+
+BUCOMP has 3 general software components consisting of frontend, backend and database management system. This section will include details of each components supported with mockups created for UI, signatures of services served by backend application, DAO and authentication & authorization decisions.
+
+==Frontend Design==
+
+The BUCOMP system is divided into three components for web application. The view component will use;
+
+* HTML pages
+* CSS scripts for designing HTML pages
+* Ajax call for controller methods
+* JSON data that will be provided by Ajax calls
+
+
+
+===Create User===
+
+    Visitors should be able to register to the system by creating their profile on the system via “<nowiki>register.ht</nowiki>ml” page which is shown in mockup below.
+
+
+
+[[image:image29.png|624x351px|1.1.png]]
+
+
+
+
+
+
+
+
+
+
+
+===Update User Information===
+
+    Registered users should be able to update their profile information. on the system via “<nowiki>profile.ht</nowiki>ml” page which is shown in mockup below.
+
+
+
+<center>[[image:image31.png|392x221px|1.2.PNG]]</center>
+
+===Show/update User Details===
+
+    All registered users should be listed and user details should be displayed when clicked on the name via “<nowiki>UserProfile.ht</nowiki>ml” page which is shown in mockup below.
+
+<center>[[image:image05.png|399x224px|1.4.PNG]]</center>
+
+===Create Community===
+
+    Registered users should be able to create communities via “<nowiki>CreateCommunity.ht</nowiki>ml” page which is shown in mockup below. The  same page will be used for updating related community information.
+
+<center>[[image:image25.png|416x329px|2.1.png]]</center>
+
+
+
+
+
+
+
+
+
+===Show Community Details===
+
+    When clicked on the Community name, community details should be able to be viewed in a separate page via “<nowiki>CommunityDetails.ht</nowiki>ml” page which is shown in mockup below.
+
+
+
+<center>[[image:image10.png|472x314px|2.2.png]]</center>
+
+===Search And List Community===
+
+    All users should be able to search communities and list the result of any search via “<nowiki>CommunitySearch.ht</nowiki>ml” page which is shown in mockup below.
+
+
+
+<center>[[image:image09.png|471x194px|2.5.png]]</center>
+
+
+
+===List and Proceed Community Join Requests===
+
+    Users should be able to send request to join any community.Community admins should be able to see the requests coming from users for joining the community via “<nowiki>CommunityRequests.ht</nowiki>ml” page which is shown in mockup below.
+
+<center>[[image:image28.png|496x279px|2.7 & 2.8.png]]</center>
+
+
+
+===Upload Resources to Community===
+
+    Community admins should be able to upload resources via “Community<nowiki>Resources.ht</nowiki>ml” page which is shown in mockup below.
+
+
+
+<center>[[image:image33.png|477x226px|2.9.png]]</center>
+
+===Create Meeting===
+
+    Community members will be able to create meetings via “<nowiki>CreateMeeting.ht</nowiki>ml” page which is shown in mockup below. Created Meeting will be updatable on the same page.
+
+<center>[[image:image23.png|450x253px|3.1 & 3.2.png]]</center>
+
+
+
+===List Community Meetings===
+
+    Community members should be able to see the list of meetings organized in that community via “<nowiki>CommunityMeeting.ht</nowiki>ml” page which is shown in mockup below.  
+
+<center>[[image:image32.png|455x256px|3.3.png]]</center>
+
+
+
+
+
+===Set Participants’ Role on Meeting===
+
+    The manager of the meeting should be able to determine the roles of the Meeting participants via “<nowiki>RoleMeeting.ht</nowiki>ml” page which is shown in mockup below.  
+
+<center>[[image:image22.png|423x238px|3.4.png]]</center>
+
+
+
+===Delegate Managers’ Role on Meeting===
+
+    Meeting manager will be able to delegate managerial role to other members of the community via “Ro<nowiki>leMeeting.ht</nowiki>ml” page which is shown in mockup below. 
+
+<center>[[image:image24.png|481x270px|3.5.png]]</center>
+
+
+
+===Create MOM===
+
+    Note takers will be able to create and upload meeting decision documents via “<nowiki>CreateMOM.ht</nowiki>ml” page which is shown in mockup below. 
+
+<center>[[image:image21.png|462x339px|3.6.png]]</center>
+
+
+
+===Show Reports ===
+
+    The system should be able to show required reports in a dashboard style page via “<nowiki>Reports.ht</nowiki>ml” page. 
+
+
+
+===Create Post===
+
+    Community members should be able to upload media, document or write text for the posts section of the community  via “<nowiki>postfiles.ht</nowiki>ml” page. 
+
+
+
+===Comment Post===
+
+    Community members should be able to write comment for the posts via “<nowiki>postfiles.ht</nowiki>ml” page. 
+
+===Comment Post===
+
+    The system should display the user-specific items on landing page after logged-in via “<nowiki>UserProfile.ht</nowiki>ml” page. 
+
+==Backend Design==
+
+Backend side of the application will consist of a web service api and database access layer.
+
+===Web Service API===
+
+Backend side of the application will provide following web service api for frontend side.
+
+The API will be available at this location: http://&lt;server-ip&gt;:8080/api/*
+
+====User Services====
+
+
+
+# '''getUsers'''
+
+'''    '''URL        : /api/users
+
+HTTP Method    : GET
+
+Request    : Empty
+
+Response    : APPLICATION_JSON_VALUE (Collection of User object), Empty if no record found.
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  If no record found    : NO_CONTENT (204)
+
+
+
+# '''getUserById'''
+
+'''    '''URL        : /api/users/{id}
+
+HTTP Method    : GET
+
+Request    : Empty
+
+Response    : APPLICATION_JSON_VALUE (User object), Empty if no record found.
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  If no record found    : NO_CONTENT (204)
+
+
+
+# '''createUser'''
+
+URL        : /api/users
+
+HTTP Method    : POST
+
+Request    : APPLICATION_JSON_VALUE (User object)
+
+Response    : APPLICATION_JSON_VALUE (User object)
+
+HTTP Status    : Successful Case    : CREATED (201) 
+
+  Error Case        : INTERNAL_SERVER_ERROR (500)
+
+
+
+# '''updateUser'''
+
+    URL        : /api/users/{id}
+
+HTTP Method    : PUT
+
+Request    : APPLICATION_JSON_VALUE (User object)
+
+Response    : APPLICATION_JSON_VALUE (User object)
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  Error Case        : INTERNAL_SERVER_ERROR (500)
+
+
+
+# '''deleteUser'''
+
+    URL        : /api/users/{id}
+
+HTTP Method    : DELETE
+
+Request    : Empty
+
+Response    : APPLICATION_JSON_VALUE (User object)
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  Error Case        : INTERNAL_SERVER_ERROR (500)
+
+
+
+# '''getUserSpecificItems '''?
+
+    What are user specific items?
+
+====Community Services====
+
+
+
+# '''getCommunities'''
+
+URL        : /api/communities
+
+HTTP Method    : GET
+
+Request    : Empty
+
+Response    : APPLICATION_JSON_VALUE (Collection of Community object)
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  If no record found    : NO_CONTENT (204)
+
+    
+
+# '''getCommunityById'''
+
+URL        : /api/communities/{id}
+
+HTTP Method    : GET
+
+Request    : Empty
+
+Response    : APPLICATION_JSON_VALUE (Community object)
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  If no record found    : NO_CONTENT (204)
+
+
+
+# '''createCommunity'''
+
+URL        : /api/communities
+
+HTTP Method    : POST
+
+Request    : APPLICATION_JSON_VALUE (Community object)
+
+Response    : APPLICATION_JSON_VALUE (Community object)
+
+HTTP Status    : Successful Case    : CREATED (201) 
+
+  Error Case        : INTERNAL_SERVER_ERROR (500)
+
+
+
+# '''updateCommunity'''
+
+URL        : /api/communities/{id}
+
+HTTP Method    : PUT
+
+Request    : APPLICATION_JSON_VALUE (Community object)
+
+Response    : APPLICATION_JSON_VALUE (Community object)
+
+'''    '''HTTP Status    : Successful Case    : OK (200) 
+
+  Error Case        : INTERNAL_SERVER_ERROR (500)
+
+
+
+# '''deleteCommunity'''
+
+    URL        : /api/communities/{id}
+
+HTTP Method    : DELETE
+
+Request    : Empty
+
+Response    : APPLICATION_JSON_VALUE (Community object)
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  Error Case        : INTERNAL_SERVER_ERROR (500)
+
+
+
+# '''searchCommunity'''
+
+'''    '''URL        : /api/communities?key=&lt;value&gt;
+
+HTTP Method    : GET
+
+Request    : Empty
+
+Response    : APPLICATION_JSON_VALUE (Collection of Community object)
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  If no record found    : NO_CONTENT (204)
+
+
+
+# '''offerCommunity'''
+
+URL        : /api/communities?userId=&lt;value&gt;
+
+HTTP Method    : GET
+
+Request    : Empty
+
+Response    : APPLICATION_JSON_VALUE (Collection of Community object)
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  If no record found    : NO_CONTENT (204)
+
+
+
+# '''requestCommunityMembership'''
+
+URL        : /api/communities/membership?userId=&lt;value&gt;&communityId=&lt;value&gt;
+
+HTTP Method    : POST
+
+Request    : Empty
+
+Response    : Empty
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  Error Case        : INTERNAL_SERVER_ERROR (500)
+
+
+
+# '''processMembershipRequest'''
+
+URL        : /api/communities/membership?userId=&lt;value&gt;&communityId=&lt;value&gt;&isApproved=&lt;yes|no&gt;
+
+HTTP Method    : PUT
+
+Request    : Empty
+
+Response    : APPLICATION_JSON_VALUE (Collection of Community object)
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  Error Case        : INTERNAL_SERVER_ERROR (500)
+
+
+
+# '''leaveCommunity'''
+
+URL    : /api/communities/membership?communityMemberId=&lt;value&gt;
+
+HTTP Method    : DELETE
+
+Request    : Empty
+
+Response    : Empty
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  Error Case        : INTERNAL_SERVER_ERROR (500)
+
+
+
+# '''uploadResource'''
+
+URL    : /api/communities/documents
+
+HTTP Method    : POST
+
+form-data parameters    :
+
+* file        : A file posted in a multipart request
+* communityId    : Community which the uploaded resource belongs to.
+* userId        : User who uploads the resource.
+
+Request    : Empty
+
+Response    : APPLICATION_JSON_VALUE (Resource object)
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  Error Case        : INTERNAL_SERVER_ERROR (500)
+
+
+
+# '''createPost'''
+# '''commentPost'''
+
+
+
+====Meeting Services====
+
+
+
+# '''getCommunityMeetings'''
+
+URL        : /api/meetings/{communityId}
+
+HTTP Method    : GET
+
+Request    : Empty
+
+Response    : APPLICATION_JSON_VALUE (Collection of Meeting object)
+
+HTTP Status    : Successful Case    : OK (200) 
+
+  If no record found    : NO_CONTENT (204)
+
+
+
+# '''createMeeting'''
+
+URL        : /api/meetings/{communityId}
+
+HTTP Method    : POST
+
+Request    : APPLICATION_JSON_VALUE (Meeting object)
+
+Response    : APPLICATION_JSON_VALUE (Meeting object)
+
+HTTP Status    : Successful Case    : CREATED (201) 
+
+  Error Case        : INTERNAL_SERVER_ERROR (500)
+
+
+
+# '''updateMeeting'''
+
+URL        : /api/meetings/{id}
+
+HTTP Method    : PUT
+
+Request    : APPLICATION_JSON_VALUE (Meeting object)
+
+Response    : APPLICATION_JSON_VALUE (Meeting object)
+
+'''    '''HTTP Status    : Successful Case    : OK (200) 
+
+  Error Case        : INTERNAL_SERVER_ERROR (500)
+
+
+
+# '''setMeetingParticipantRoles'''
+# '''delegateMeetingManagerRole'''
+# '''createMOM'''
+
+
+
+====Reporting Services====
+
+
+
+===Database Access Layer===
+
+
+
+==Authentication & Authorization==
+
+Spring-security framework will be used for authentication and authorization requirements. The general interaction flow is shown in figure below:
+
+
+
+[[image:image26.gif|624x253px|diagram2.gif]]
+
+
+
+# User accesses a URL on a web application
+# The web application refers to <nowiki>web.xm</nowiki>l
+# The <nowiki>web.xm</nowiki>l matches the URL pattern
+# The control is redirected to ''DispatcherServlet'' in Spring framework
+# Spring framework finds that the all URLs are secured and hence displays login page to the user
+# The user enters his login name and password
+# Spring configuration file knows that it has authenticate against the database and hence it accesses the database
+# Spring performs the authentication and authorization against the database and if the credentials are successful then it redirects to the origin<nowiki>al accessed URL [2]</nowiki>
+
+
+
+
+
+=Database Design=
+
+[[image:image30.png|651x469px|BuComp Diagram.png]]
+
+
+
+
+
+=References=
+
+<nowiki>[1] UML2.0 Specifications, </nowiki>[http://www.uml.org/ http://www.uml.org/#UML2.0.]
+
+<nowiki>[2] Spring Security: Authentication and Authorization Using Database, http://www.studytrails.com/</nowiki>frameworks/spring<nowiki>/spring-security-using-db.js</nowiki>p
