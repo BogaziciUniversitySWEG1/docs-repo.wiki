@@ -307,7 +307,7 @@ Display User-Specific Items
 
 =Overall Use Case Diagram(s)=
 
-[[image:image01.png|668x327px|SWE574 Use Case Diagram.png]]
+[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image01.png]]
 
 <center>Figure 1</center>
 
@@ -962,5 +962,3 @@ The application which will be available on web.
 <nowiki>[2]   </nowiki>Bennett-Object-oriented System Analysis and Design using UML 4thE
 
  
-
-
