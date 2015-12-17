@@ -60,7 +60,7 @@ MVC is used in BUCOMP project as the software architectural pattern. The model i
 
 
 
-<center>[[image:image27.png|mvc.png]]</center>
+<center>[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image02.png]]</center>
 
 
 
@@ -91,7 +91,7 @@ The second part is related to service classes, mainly provide web service method
 
 Following is the UML class diagram for BuComp back-end application.
 
-[[image:image19.png|624x701px|class1.png]]
+[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image03.png]]
 
 
 
@@ -236,7 +236,7 @@ The BUCOMP system is divided into three components for web application. The view
 
 
 
-[[image:image29.png|624x351px|1.1.png]]
+[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image04.png]]
 
 
 
@@ -254,19 +254,19 @@ The BUCOMP system is divided into three components for web application. The view
 
 
 
-<center>[[image:image31.png|392x221px|1.2.PNG]]</center>
+<center>[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image05.png]]</center>
 
 ===Show/update User Details===
 
     All registered users should be listed and user details should be displayed when clicked on the name via “<nowiki>UserProfile.ht</nowiki>ml” page which is shown in mockup below.
 
-<center>[[image:image05.png|399x224px|1.4.PNG]]</center>
+<center>[[ihttps://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image06.png]]</center>
 
 ===Create Community===
 
     Registered users should be able to create communities via “<nowiki>CreateCommunity.ht</nowiki>ml” page which is shown in mockup below. The  same page will be used for updating related community information.
 
-<center>[[image:image25.png|416x329px|2.1.png]]</center>
+<center>[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image07.png]]</center>
 
 
 
@@ -282,7 +282,7 @@ The BUCOMP system is divided into three components for web application. The view
 
 
 
-<center>[[image:image10.png|472x314px|2.2.png]]</center>
+<center>[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image08.png]]</center>
 
 ===Search And List Community===
 
@@ -290,7 +290,7 @@ The BUCOMP system is divided into three components for web application. The view
 
 
 
-<center>[[image:image09.png|471x194px|2.5.png]]</center>
+<center>[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image09.png]]</center>
 
 
 
@@ -298,7 +298,7 @@ The BUCOMP system is divided into three components for web application. The view
 
     Users should be able to send request to join any community.Community admins should be able to see the requests coming from users for joining the community via “<nowiki>CommunityRequests.ht</nowiki>ml” page which is shown in mockup below.
 
-<center>[[image:image28.png|496x279px|2.7 & 2.8.png]]</center>
+<center>[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image10.png]]</center>
 
 
 
@@ -308,13 +308,13 @@ The BUCOMP system is divided into three components for web application. The view
 
 
 
-<center>[[image:image33.png|477x226px|2.9.png]]</center>
+<center>[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image11.png]]</center>
 
 ===Create Meeting===
 
     Community members will be able to create meetings via “<nowiki>CreateMeeting.ht</nowiki>ml” page which is shown in mockup below. Created Meeting will be updatable on the same page.
 
-<center>[[image:image23.png|450x253px|3.1 & 3.2.png]]</center>
+<center>[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image12.png]]</center>
 
 
 
@@ -322,7 +322,7 @@ The BUCOMP system is divided into three components for web application. The view
 
     Community members should be able to see the list of meetings organized in that community via “<nowiki>CommunityMeeting.ht</nowiki>ml” page which is shown in mockup below.  
 
-<center>[[image:image32.png|455x256px|3.3.png]]</center>
+<center>[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image13.png]]</center>
 
 
 
@@ -332,7 +332,7 @@ The BUCOMP system is divided into three components for web application. The view
 
     The manager of the meeting should be able to determine the roles of the Meeting participants via “<nowiki>RoleMeeting.ht</nowiki>ml” page which is shown in mockup below.  
 
-<center>[[image:image22.png|423x238px|3.4.png]]</center>
+<center>[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image14.png]]</center>
 
 
 
@@ -340,7 +340,7 @@ The BUCOMP system is divided into three components for web application. The view
 
     Meeting manager will be able to delegate managerial role to other members of the community via “Ro<nowiki>leMeeting.ht</nowiki>ml” page which is shown in mockup below. 
 
-<center>[[image:image24.png|481x270px|3.5.png]]</center>
+<center>[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image15.png]]</center>
 
 
 
@@ -348,7 +348,7 @@ The BUCOMP system is divided into three components for web application. The view
 
     Note takers will be able to create and upload meeting decision documents via “<nowiki>CreateMOM.ht</nowiki>ml” page which is shown in mockup below. 
 
-<center>[[image:image21.png|462x339px|3.6.png]]</center>
+<center>[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image16.png]]</center>
 
 
 
@@ -733,7 +733,7 @@ Spring-security framework will be used for authentication and authorization requ
 
 
 
-[[image:image26.gif|624x253px|diagram2.gif]]
+[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image17.png]]
 
 
 
@@ -752,7 +752,7 @@ Spring-security framework will be used for authentication and authorization requ
 
 =Database Design=
 
-[[image:image30.png|651x469px|BuComp Diagram.png]]
+[[https://github.com/BogaziciUniversitySWEG1/docs-repo/blob/master/wiki_images/image18.png]]
 
 
 
